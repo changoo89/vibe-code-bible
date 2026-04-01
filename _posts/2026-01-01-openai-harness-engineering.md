@@ -48,11 +48,11 @@ categories: [openai, agentic-engineering, codex]
 
 예를 들어, git worktree별로 앱을 부팅할 수 있게 하여 Codex가 변경사항마다 하나의 인스턴스를 실행하고 제어할 수 있도록 했습니다. 또한 Chrome DevTools Protocol을 에이전트 런타임에 연결하고 DOM 스냅샷, 스크린샷, 탐색 작업을 위한 스킬을 만들었습니다. 이를 통해 Codex는 버그를 재현하고, 수정사항을 검증하며, UI 동작에 대해 직접 추론할 수 있었습니다.
 
-![에이전트에게 로컬 개발에서 완전한 관측 가능성 스택 제공](/vibe-code-bible/assets/images/openai/image-02-observability-stack.svg)
+![에이전트에게 로컬 개발에서 완전한 관측 가능성 스택 제공]({{ site.baseurl }}/assets/images/openai/image-02-observability-stack.svg)
 
 관측 가능성 툴링에서도 마찬가지였습니다. 로그, 메트릭, 추적은 각 워크트리에 대해 일시적으로 유지되는 로컬 관측 가능성 스택을 통해 Codex에 노출됩니다. Codex는 해당 앱의 완전히 격리된 버전(로그와 메트릭 포함)에서 작업하며, 작업이 완료되면 로그와 메트릭은 삭제됩니다. 에이전트는 LogQL로 로그를 쿼리하고 PromQL로 메트릭을 쿼리할 수 있습니다. 이러한 컨텍스트가 주어지면 "서비스 시작이 800ms 이내에 완료"되도록 하거나 "이 네 가지 핵심 사용자 여정에서 어떤 스팬도 2초를 초과하지 않도록" 하는 등의 프롬프트를 다루기 쉬워집니다.
 
-![Codex가 Chrome DevTools MCP로 앱을 구동](/vibe-code-bible/assets/images/openai/image-03-codex-drives-app.png)
+![Codex가 Chrome DevTools MCP로 앱을 구동]({{ site.baseurl }}/assets/images/openai/image-03-codex-drives-app.png)
 
 한 번의 Codex 실행으로 6시간 이상(종종 사람이 잠자는 동안) 한 가지 작업을 수행하는 경우가 많습니다.
 
@@ -99,7 +99,7 @@ Codex에 더 많은 컨텍스트를 제공한다는 것은 임시 지침으로 �
 
 에이전트는 엄격한 경계와 예측 가능한 구조를 갖춘 환경에서 가장 효과적이므로, 우리는 엄격한 아키텍처 모델을 중심으로 애플리케이션을 구축했습니다. 각 비즈니스 도메인은 엄격하게 검증된 종속성 방향과 제한된 허용 에지 집합을 사용하여 고정된 계층 집합으로 나뉩니다. 이러한 제약은 Codex가 생성한 맞춤형 린터와 구조적 테스트를 통해 기계적으로 적용됩니다.
 
-![계층형 도메인 아키텍처와 교차 문제 경계](/vibe-code-bible/assets/images/openai/image-04-layered-architecture.png)
+![계층형 도메인 아키텍처와 교차 문제 경계]({{ site.baseurl }}/assets/images/openai/image-04-layered-architecture.png)
 
 아래 다이어그램은 다음 규칙을 보여줍니다. 각 비즈니스 도메인 내에서(예: 앱 설정) 코드는 고정된 레이어 집합(Types → Config → Repo → Service → Runtime → UI)을 통해서만 "전달"할 수 있습니다. 교차되는 문제(인증, 커넥터, 텔레메트, 기능 플래그)는 하나의 명시적인 인터페이스인 Providers를 통해 유입됩니다. 그 외의 모든 것은 허용되지 않으며 기계적으로 강제 적용됩니다.
 
