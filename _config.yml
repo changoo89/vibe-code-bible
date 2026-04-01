@@ -10,6 +10,8 @@ kramdown:
   input: GFM
   hard_wrap: true
 
+permalink: /:year/:month/:day/:title/
+
 defaults:
   - scope:
       path: ""
@@ -21,10 +23,6 @@ defaults:
       type: "posts"
     values:
       layout: "article"
-
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
 
 exclude:
   - README.md
