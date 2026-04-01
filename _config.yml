@@ -1,0 +1,33 @@
+title: "Vibe Code Bible"
+description: "The definitive collection of deep-dive articles on AI-assisted coding, vibe coding, and agentic engineering."
+url: "https://changoo89.github.io"
+baseurl: "/vibe-code-bible"
+timezone: Asia/Seoul
+lang: ko
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+  - scope:
+      path: "_posts"
+      type: "posts"
+    values:
+      layout: "article"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules

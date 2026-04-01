@@ -1,0 +1,26 @@
+---
+layout: default
+---
+
+<article class="article">
+  <header class="article-header">
+    <div class="article-meta">
+      <span class="article-source">{{ page.source }}</span>
+      {% if page.author %}
+      <span class="article-author">{{ page.author }}</span>
+      {% endif %}
+    </div>
+    <h1 class="article-title">{{ page.title }}</h1>
+  </header>
+
+  <div class="article-content">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    <div class="original-source">
+      <h3>원문</h3>
+      <p>출처: <a href="{{ page.original_url }}" target="_blank" rel="noopener noreferrer">{{ page.original_url }}</a></p>
+    </div>
+  </footer>
+</article>
